@@ -44,4 +44,4 @@ El proyecto está construido con tecnologías web estándar, optimizadas para re
 
 Creado con cafeína, paciencia y un poco de ayuda de una IA muy simpática.
 
-© 2024 Smart-Economato. Desarrollado con estándares web modernos. Lorena.
+© 2025 Smart-Economato. Desarrollado con estándares web modernos. Lorena.

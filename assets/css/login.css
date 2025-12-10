@@ -1,0 +1,164 @@
+/* =========================================
+   LOGIN - ESTILO APPLE BENTO
+   ========================================= */
+
+/* Contenedor Flex para dividir la pantalla */
+.login-bento-wrapper {
+    display: flex;
+    height: 100%;
+    min-height: 600px; /* Altura mínima para que se vea bien */
+    width: 100%;
+    gap: 40px; /* Espacio entre columnas */
+}
+
+/* --- COLUMNA IZQUIERDA (VISUAL) --- */
+.login-visual-panel {
+    flex: 1; /* Ocupa el 50% */
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    
+    /* FONDO ALMACÉN + DEGRADADO ROJO/OSCURO */
+    background-color: #f3eaea;
+    background-image: 
+        linear-gradient(135deg, #2c2c2c 0%, #8a1905 100%);
+    
+    /* PROPIEDADES NUEVAS NECESARIAS: */
+    background-size: cover;           /* Hace que la foto llene todo el espacio */
+    background-position: center;      /* Centra la foto */
+    background-repeat: no-repeat;     /* Evita que se repita como mosaico */
+    background-blend-mode: multiply;  /* FUSIONA la foto con el color rojo oscuro */
+    
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+}
+
+.visual-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px;
+}
+
+.login-logo-large {
+    height: 80px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+}
+
+.visual-content h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.visual-content p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+/* --- COLUMNA DERECHA (FORMULARIO) --- */
+.login-form-panel {
+    flex: 1; /* Ocupa el otro 50% */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-header {
+    margin-bottom: 30px;
+}
+
+.login-header h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text-main);
+}
+
+.text-muted { color: #86868b; font-size: 0.95rem; }
+
+/* Estilos del Formulario */
+.apple-form .form-group {
+    margin-bottom: 20px;
+}
+
+.apple-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #1d1d1f;
+}
+
+/* Input con Icono */
+.input-icon-wrapper {
+    position: relative;
+}
+
+.input-icon-wrapper .icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.5;
+    font-size: 1.1rem;
+}
+
+.input-icon-wrapper input {
+    width: 100%;
+    padding: 14px 14px 14px 45px; /* Espacio para el icono */
+    border-radius: 12px;
+    border: 1px solid #d2d2d7;
+    background: #f5f5f7; /* Fondo gris claro estilo iOS */
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.input-icon-wrapper input:focus {
+    background: white;
+    border-color: #b22222; /* rojo Apple */
+    box-shadow: 0 0 0 4px rgba(178,34,34,0.1);
+}
+
+/* Botón Full */
+.full-width {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    margin-top: 10px;
+    background: var(--primary); /* Rojo global */
+}
+.full-width:hover { background: #b22222; transform: scale(1.01); }
+
+/* Caja de Error */
+.error-box {
+    background: #fff2f2;
+    border: 1px solid #ffcccc;
+    color: #d70015;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Footer Links */
+.login-footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #86868b;
+}
+
+.link-muted { color: #86868b; text-decoration: none; transition: 0.2s; }
+.link-muted:hover { color: var(--primary); text-decoration: underline; }
+.divider { margin: 0 10px; opacity: 0.3; }
+

@@ -1,0 +1,175 @@
+<div class="header-section">
+    <h1 class="titulo-seccion">✅ Recepción de Mercancía</h1>
+</div>
+
+<div class="inventory-controls">
+    <div class="action-buttons">
+        <button id="btn-nuevo-pedido" class="btn-primary">
+            ➕ Nuevo Pedido
+        </button>
+    </div>
+
+    <div class="search-group">
+        <div class="campo-filtro" style="flex: 1;">
+            <label>Filtrar Estado:</label>
+            <select id="filtroEstadoRecepcion">
+                <option value="">Pendientes y Parciales</option>
+                <option value="pendiente">Solo Pendientes</option>
+                <option value="parcial">Solo Parciales</option>
+                <option value="recibido">Completados (Historial)</option> 
+            </select>
+        </div>
+        <button id="btnLimpiarRecepcion" class="btn-secondary">Limpiar</button>
+    </div>
+</div>
+
+<div class="contenedor-tabla">
+    <table class="tabla-moderna">
+        <thead>
+            <tr>
+                <th>N° Pedido</th>
+                <th>Proveedor</th>
+                <th>Fecha</th>
+                <th>Total (€)</th>
+                <th>Estado</th>
+                <th class="texto-centro">Acción</th>
+            </tr>
+        </thead>
+        <tbody id="tablaPedidosRecepcionBody">
+            </tbody>
+    </table>
+</div>
+
+<div id="paginacion-recepcion" class="paginacion-area"></div>
+
+
+<div id="albaranModal" class="modal-backdrop" style="display: none;">
+    <div class="modal-content extra-grande">
+        <div class="modal-header">
+            <h2 id="pedido-id-albaran">Crear Albarán</h2>
+            <span class="boton-cerrar" id="close-albaran">&times;</span>
+        </div>
+
+        <div class="modal-body">
+            <input type="hidden" id="albaran-pedido-id">
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Fecha Recepción:</label>
+                    <input type="date" id="albaran-fecha">
+                </div>
+                <div class="form-group">
+                    <label>Observaciones:</label>
+                    <input type="text" id="albaran-observaciones" placeholder="Ej: Embalaje dañado...">
+                </div>
+            </div>
+
+            <h3 style="margin-top:20px; border-bottom:1px solid #eee;">Verificación de Productos</h3>
+            <div class="contenedor-tabla" style="max-height: 300px; overflow-y: auto;">
+                <table class="tabla-moderna">
+                    <thead>
+                        <tr>
+                            <th class="texto-centro">Check</th>
+                            <th>Producto</th>
+                            <th class="texto-centro">Solicitado</th>
+                            <th class="texto-derecha">Precio</th>
+                            <th style="width: 15%;">Recibido</th>
+                            <th class="texto-derecha">Total</th>
+                            <th>Notas</th>
+                        </tr>
+                    </thead>
+                    <tbody id="albaranProductosBody"></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="modal-footer" style="justify-content: space-between;">
+            <div class="resumen-total">
+                <strong>TOTAL ALBARÁN:</strong> <span id="albaran-total-monto">0.00 €</span>
+            </div>
+            <button id="btnGuardarAlbaran" class="btn-success">
+                ✅ Registrar Recepción
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<div id="modalNuevoPedido" class="modal-backdrop" style="display: none;">
+    <div class="modal-content extra-grande">
+        <div class="modal-header">
+            <h2>📝 Registrar Nuevo Pedido</h2>
+            <span class="boton-cerrar" id="btnCerrarModalPedido">&times;</span>
+        </div>
+
+        <div class="modal-body">
+            <form id="form-nuevo-pedido">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Proveedor:</label>
+                        <select id="np-proveedor" required>
+                            <option value="">Cargando...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Emisión:</label>
+                        <input type="date" id="np-fecha" required>
+                    </div>
+                </div>
+
+                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+
+                <h3>Agregar Productos</h3>
+                
+                <div style="display: flex; gap: 10px; align-items: flex-end; margin-bottom: 20px; flex-wrap: wrap;">
+                    <div class="form-group" style="flex: 2; min-width: 200px;">
+                        <label>Producto:</label>
+                        <select id="np-producto-select">
+                            <option value="">Seleccione proveedor primero...</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="width: 80px;">
+                        <label>Cant:</label>
+                        <input type="number" id="np-cantidad" min="1" value="1">
+                    </div>
+                    <div class="form-group" style="width: 100px;">
+                        <label>Costo (€):</label>
+                        <input type="number" id="np-costo" min="0" step="0.01" placeholder="0.00">
+                    </div>
+                    <button type="button" id="btn-agregar-linea" class="btn-secondary">⬇ Agregar</button>
+                </div>
+
+                <div class="contenedor-tabla" style="max-height: 250px; overflow-y: auto;">
+                    <table class="tabla-moderna">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th class="texto-centro">Cant.</th>
+                                <th class="texto-derecha">Costo U.</th>
+                                <th class="texto-derecha">Subtotal</th>
+                                <th class="texto-centro">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="np-tabla-body">
+                            <tr id="np-fila-vacia">
+                                <td colspan="5" class="texto-centro" style="color: #999;">
+                                    No hay productos añadidos.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </form>
+        </div>
+
+        <div class="modal-footer" style="justify-content: space-between;">
+            <div class="resumen-total">
+                Estimado: <span id="np-total-final">0.00 €</span>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button type="button" id="btn-cancelar-pedido" class="btn-secondary">Cancelar</button>
+                <button type="button" id="btn-guardar-pedido-submit" class="btn-primary">💾 Guardar Pedido</button>
+            </div>
+        </div>
+    </div>
+</div>

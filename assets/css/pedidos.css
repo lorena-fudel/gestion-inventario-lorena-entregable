@@ -1,0 +1,10 @@
+/* pedidos.css */
+.campo-filtro {
+    display: flex;
+    flex-direction: column;
+}
+.campo-filtro label {
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    color: var(--text-light);
+}

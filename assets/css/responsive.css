@@ -1,0 +1,63 @@
+/*=========================================
+RESPONSIVE (MOVILES)
+========================================= */
+@media (max-width: 768px) {
+    /* Cuerpo: Usar todo el espacio */
+    body { padding: 0; background: white; }
+    
+    /* Header: Pegado arriba, sin radio */
+    header {
+        position: sticky; top: 0; margin: 0; border-radius: 0; border: none; border-bottom: 1px solid #eee; padding: 10px 15px;
+    }
+    
+    /* Menú Hamburguesa */
+    .menu-toggle { display: block; }
+    
+    #main-nav ul {
+        display: none; /* Oculto */
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; width: 100%;
+        background: white;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        padding: 10px;
+        z-index: 90;
+    }
+    #main-nav ul.show { display: flex; } /* Clase JS para mostrar */
+    
+    #main-nav a { border-radius: 10px; text-align: center; margin-bottom: 5px; }
+
+    /* Contenido Main */
+    #app-content {
+        padding: 20px 15px;
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    /* Grids a 1 columna */
+    .inventory-controls, .form-grid { grid-template-columns: 1fr; gap: 10px; }
+    
+    /* Modales */
+    .modal-content { max-height: 95vh; border-radius: 12px; }
+    .modal-body { padding: 15px; }
+}
+
+/* RESPONSIVE (MÓVIL) */
+@media (max-width: 768px) {
+    .login-bento-wrapper {
+        flex-direction: column; /* Apilar columnas */
+        gap: 0;
+    }
+
+    .login-visual-panel {
+        min-height: 200px;
+        border-radius: 20px 20px 0 0; /* Solo bordes superiores */
+        flex: none; /* No expandir */
+    }
+
+    .login-form-panel {
+        padding: 30px 10px;
+    }
+}

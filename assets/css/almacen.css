@@ -1,0 +1,9 @@
+/* almacen.css */
+/* Solo personalizaciones específicas no cubiertas por global */
+
+.stock-badge.bajo { 
+    background-color: #fff3e0; 
+    color: #ef6c00; 
+    border: 1px solid #ffe0b2; 
+}
+/* El resto usa las clases globales .badge */

@@ -1,0 +1,144 @@
+<section id="inventario-view" class="main-content-section">
+    <div class="header-section">
+        <h2 class="titulo-seccion">📦 Gestión de Inventario</h2>
+    </div>
+    
+    <div class="inventory-controls">
+        <div class="action-buttons">
+            <button id="btn-abrir-modal-producto" class="btn-primary">➕ Nuevo Producto</button>
+            <button id="btn-abrir-modal-proveedor" class="btn-secondary">🏢 Nuevo Proveedor</button>
+        </div>
+        
+        <div class="search-group">
+            <input type="text" id="filtro-producto-nombre" placeholder="Buscar por Nombre o SKU">
+            <select id="filtro-producto-categoria">
+                <option value="">Todas las Categorías</option>
+            </select>
+            <button id="btn-filtrar-inventario" class="btn-secondary">Filtrar</button>
+        </div>
+    </div>
+    
+    <div class="contenedor-tabla">
+        <table id="tabla-inventario" class="tabla-moderna">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>SKU</th>
+                    <th>Stock</th>
+                    <th>Mínimo</th>
+                    <th>Precio</th>
+                    <th>Categoría</th>
+                    <th>Proveedor</th>
+                    <th class="texto-centro">Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-inventario-body">
+                </tbody>
+        </table>
+    </div>
+
+    <div id="paginacion-container" class="paginacion-area"></div>
+</section>
+
+<div id="producto-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-content large-modal">
+        <div class="modal-header">
+            <h3 id="modal-title">Registrar Nuevo Producto</h3>
+            <span class="boton-cerrar" id="close-producto">&times;</span>
+        </div>
+        
+        <div class="modal-body">
+            <form id="producto-form">
+                <input type="hidden" id="producto-id">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="producto-nombre">Nombre del Producto</label>
+                        <input type="text" id="producto-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="producto-sku">Código de Barras / SKU</label>
+                        <input type="text" id="producto-sku" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="producto-categoria">Categoría</label>
+                        <select id="producto-categoria" required>
+                            <option value="">Cargando...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="producto-proveedor">Proveedor Principal</label>
+                        <select id="producto-proveedor" required>
+                            <option value="">Cargando...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="producto-stock">Stock Actual</label>
+                        <input type="number" id="producto-stock" required min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="producto-stock-minimo">Stock Mínimo</label>
+                        <input type="number" id="producto-stock-minimo" required min="0" value="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="producto-precio">Precio (€)</label>
+                        <input type="number" id="producto-precio" required min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="producto-unidad-medida">Unidad</label>
+                        <input type="text" id="producto-unidad-medida" required placeholder="kg, ud, l...">
+                    </div>
+                </div>
+                
+                <div class="form-group full-width" style="margin-top: 15px;">
+                    <label for="producto-descripcion">Descripción</label>
+                    <textarea id="producto-descripcion" rows="2"></textarea>
+                </div>
+            </form>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" id="btn-cancelar-producto" class="btn-secondary">Cancelar</button>
+            <button type="submit" form="producto-form" class="btn-success">💾 Guardar</button>
+        </div>
+    </div>
+</div>
+
+<div id="proveedor-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-content small-modal">
+        <div class="modal-header">
+            <h3>Registrar Nuevo Proveedor</h3>
+            <span class="boton-cerrar" id="close-proveedor">&times;</span>
+        </div>
+        
+        <div class="modal-body">
+            <form id="proveedor-form">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="prov-nombre">Nombre Empresa *</label>
+                        <input type="text" id="prov-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prov-email">Email</label>
+                        <input type="email" id="prov-email">
+                    </div>
+                    <div class="form-group">
+                        <label for="prov-telefono">Teléfono</label>
+                        <input type="tel" id="prov-telefono">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="prov-direccion">Dirección</label>
+                        <input type="text" id="prov-direccion">
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" id="btn-cancelar-proveedor" class="btn-secondary">Cancelar</button>
+            <button type="submit" form="proveedor-form" class="btn-success">💾 Guardar</button>
+        </div>
+    </div>
+</div>

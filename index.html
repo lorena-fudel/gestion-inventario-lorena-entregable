@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Inventario</title>
+    
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/login.css">
+    <link rel="stylesheet" href="assets/css/almacen.css">
+    <link rel="stylesheet" href="assets/css/pedidos.css">
+    <link rel="stylesheet" href="assets/css/albaranes.css">
+    <link rel="stylesheet" href="assets/css/recepcionPedidos.css">
+    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/productoNuevo.css">
+
+    <script type="module" src="./src/routers/router.js"></script>
+</head>
+<body> 
+
+<header>
+    <div class="logos-container">
+        <img src="assets/images/logo1.png" alt="Logo 1" class="logo">
+        </div>
+    
+    <h1 class="app-title">Sistema de Inventario SMART-ECONOMATO</h1>
+
+    <nav id="main-nav">
+        <button class="menu-toggle" id="mobile-menu-btn">
+            ☰
+        </button>
+
+        <ul id="nav-list">
+            <li><a href="#inicio">🏠 Inicio</a></li>
+            <li><a href="#almacen">📦 Almacén</a></li>
+            <li><a href="#pedidos">🛍️ Pedidos</a></li>
+            <li><a href="#albaranes">📄 Albaranes</a></li>
+            <li><a href="#recepcion">✅ Recepción</a></li>
+            <li><a href="#" id="btn-logout" class="logout">🚪Salir</a></li>
+        </ul>
+    </nav>
+</header>
+
+    <main id="app-content"></main>
+
+    <footer>
+        <p>&copy; 2025 Gestión de Inventario</p>
+    </footer>
+
+    
+</body>
+</html>

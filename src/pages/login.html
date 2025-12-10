@@ -1,0 +1,52 @@
+<div class="login-bento-wrapper">
+    
+    <div class="login-visual-panel">
+        <div class="visual-content">
+            <h2>Bienvenid@</h2>
+            <p>Gestiona tu inventario con precisión y estilo.</p>
+        </div>
+        <div class="visual-overlay"></div>
+    </div>
+
+    <div class="login-form-panel">
+        <div class="login-header">
+            <h3>Iniciar Sesión</h3>
+            <p class="text-muted">Introduce tus credenciales de acceso</p>
+        </div>
+
+        <form id="login-form" class="apple-form">
+            <div class="form-group">
+                <label for="login-usuario">Usuario</label>
+                <div class="input-icon-wrapper">
+                    <span class="icon">👤</span>
+                    <input type="text" id="login-usuario" name="username" placeholder="Ej: admin" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="login-contrasena">Contraseña</label>
+                <div class="input-icon-wrapper">
+                    <span class="icon">🔒</span>
+                    <input type="password" id="login-contrasena" name="password" placeholder="••••••••" required>
+                </div>
+            </div>
+            
+            <div id="login-error-message" class="error-box" style="display: none;">
+                <span class="error-icon">⚠️</span> Usuario o contraseña incorrectos.
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="btn-acceso" class="btn-primary full-width">
+                    Entrar
+                </button>
+            </div>
+
+            <div class="login-footer">
+                <a href="#" class="link-muted">¿Olvidaste tu contraseña?</a>
+                <span class="divider">•</span>
+                <a href="#" class="link-muted" id="btn-back-to-landing">Volver al Inicio</a>
+            </div>
+        </form>
+    </div>
+
+</div>

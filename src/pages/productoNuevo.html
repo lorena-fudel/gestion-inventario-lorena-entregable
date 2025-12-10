@@ -1,0 +1,123 @@
+<section id="registro-productos-view" class="main-content-section">
+    
+    <div class="header-section">
+        <h2 class="titulo-seccion">✨ Registro Masivo de Productos</h2>
+        <button id="btn-cerrar-vista" class="btn-secondary">
+            ❌ Cancelar / Volver
+        </button>
+    </div>
+
+    <div style="display: flex; gap: 30px; flex-wrap: wrap; align-items: flex-start;">
+
+        <div class="inventory-controls" style="flex: 1; min-width: 400px; display: block;">
+            <h3 style="margin-bottom: 20px; color: var(--primary);">Datos del Producto</h3>
+            
+            <form id="form-nuevo-producto">
+                <div class="form-grid">
+                    
+                    <div class="form-group full-width">
+                        <label>Categoría</label>
+                        <select id="select-categoria" required>
+                            <option value="">Cargando...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Nombre *</label>
+                        <input type="text" id="new-producto-nombre" required placeholder="Nombre del producto">
+                    </div>
+
+                    <div class="form-group">
+                        <label>SKU *</label>
+                        <input type="text" id="new-producto-sku" required placeholder="COD-001">
+                    </div>
+                    <div class="form-group">
+                        <label>Precio (€) *</label>
+                        <input type="number" id="new-producto-precio" required min="0" step="0.01" placeholder="0.00">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Unidad *</label>
+                        <input type="text" id="new-producto-unidad" required placeholder="ud, kg, l...">
+                    </div>
+                    <div class="form-group">
+                        <label>Stock Mín *</label>
+                        <input type="number" id="new-producto-stock-min" required value="5">
+                    </div>
+
+                    <div class="form-group full-width" style="background: #f0f0f5; padding: 15px; border-radius: 12px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <label style="margin:0;">Proveedor</label>
+                            <button type="button" id="btn-toggle-new-prov" class="btn-sm btn-primary" style="font-size: 0.8rem; padding: 4px 10px;">
+                                ➕ Nuevo
+                            </button>
+                        </div>
+
+                        <select id="select-proveedor">
+                            <option value="">Cargando...</option>
+                        </select>
+
+                        <div id="new-prov-container" style="display: none;">
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <input type="text" id="new-prov-nombre" placeholder="Nombre Empresa">
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" id="new-prov-email" placeholder="Email">
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" id="new-prov-telefono" placeholder="Teléfono">
+                                </div>
+                                <div class="form-group full-width">
+                                    <input type="text" id="new-prov-direccion" placeholder="Dirección">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div style="margin-top: 25px;">
+                    <button type="button" id="btn-anadir-a-tabla" class="btn-secondary" style="width: 100%; justify-content: center;">
+                        ⬇ Añadir a la Lista
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="inventory-controls" style="flex: 1; min-width: 400px; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3>Pendientes</h3>
+                <span class="badge badge-recibido" style="font-size: 1rem;" id="contador-productos-temp">0</span>
+            </div>
+            
+            <div class="contenedor-tabla" style="flex: 1; max-height: 500px; overflow-y: auto;">
+                <table class="tabla-moderna" id="productos-temp-table">
+                    <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Nombre</th>
+                            <th>Precio</th>
+                            <th>Prov.</th>
+                            <th class="texto-centro">X</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="fila-vacia-msg">
+                            <td colspan="5" class="texto-centro" style="color: #999; padding: 30px;">
+                                La lista está vacía.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <button id="btn-registrar-productos" class="btn-success" style="width: 100%; padding: 15px; font-size: 1.1rem;" disabled>
+                    💾 Guardar y Registrar Todo
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>

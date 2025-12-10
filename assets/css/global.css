@@ -1,0 +1,219 @@
+/* =========================================
+   1. VARIABLES & RESET (Estilo Apple)
+   ========================================= */
+:root {
+    --primary: #D12608;
+    --primary-dark: #a81e06;
+    --text-main: #1d1d1f; 
+    --text-secondary: #86868b;
+    --bg-body: #f5f5f7;
+    --bg-card: #ffffff;
+    --border: #d2d2d7;
+    --radius: 18px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px; /* Margen flotante en escritorio */
+    overflow-x: hidden;
+}
+
+
+
+/* CONTENEDOR PRINCIPAL (Main) */
+#app-content {
+    flex: 1;
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1400px;
+    border: 1px solid rgba(0,0,0,0.05);
+    position: relative;
+    /* IMPORTANTE: Quitamos overflow hidden global para que los modales (si están dentro) no se corten */
+    /* overflow: hidden;  <-- ELIMINADO PARA ARREGLAR MODALES */
+}
+
+/* =========================================
+   3. MODALES (REPARADOS)
+   ========================================= */
+.modal-backdrop, .modal-fondo {
+    display: none; /* JS lo cambia a flex */
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    z-index: 9999; /* ¡MUY IMPORTANTE! Encima de todo */
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.modal-content, .modal-tarjeta {
+    background: white;
+    padding: 0;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh; /* Máximo alto de pantalla */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.8);
+    animation: slideUp 0.3s ease-out;
+}
+.modal-content.extra-grande { max-width: 1000px; }
+
+/* Partes del Modal */
+.modal-header, .modal-cabecera {
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fbfbfd;
+    border-radius: 20px 20px 0 0;
+}
+.modal-body, .modal-cuerpo { padding: 25px; overflow-y: auto; }
+.modal-footer, .modal-pie { 
+    padding: 20px; 
+    border-top: 1px solid var(--border); 
+    background: #fbfbfd;
+    border-radius: 0 0 20px 20px;
+    display: flex; justify-content: flex-end; gap: 10px;
+}
+
+.boton-cerrar, .close-btn { font-size: 1.5rem; cursor: pointer; color: #999; line-height: 1; }
+.boton-cerrar:hover { color: var(--primary); }
+
+@keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* =========================================
+   4. ESTILOS INTERNOS (Tablas y Grid)
+   ========================================= */
+
+.inventory-controls {
+    background: #fbfbfd;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #e5e5e5;
+    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    align-items: end;
+}
+
+/* Contenedor con Scroll Suave */
+.contenedor-tabla {
+    width: 100%;
+    overflow-x: auto; /* Permite deslizar lateralmente */
+    border-radius: 16px;
+    border: 1px solid #e5e5e5;
+    background: white;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+/* Tabla Estilo Apple - Versión Espaciosa */
+.tabla-moderna {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    /* CLAVE: Forzamos ancho mínimo para evitar que se aplaste */
+    min-width: 1000px; 
+}
+
+.tabla-moderna th {
+    text-align: left;
+    padding: 20px 24px; /* Más espacio (antes 15px) */
+    color: #86868b;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border-bottom: 1px solid #e5e5e5;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap; /* Títulos en una línea */
+    background: #fafafa;
+    position: sticky; /* Opcional: cabecera fija al hacer scroll vertical */
+    top: 0;
+}
+
+.tabla-moderna td {
+    padding: 18px 24px; /* Más aire vertical */
+    border-bottom: 1px solid #f5f5f7;
+    color: #1d1d1f;
+    font-size: 0.95rem;
+    vertical-align: middle; /* Alineación vertical perfecta */
+}
+
+/* Control de textos largos */
+.tabla-moderna td {
+    max-width: 300px;    /* Límite para descripciones */
+    white-space: normal; /* Permite bajar de línea */
+}
+
+/* Excepciones para columnas de datos cortos (IDs, Fechas) */
+.tabla-moderna td:first-child, 
+.tabla-moderna td:nth-child(2) {
+    white-space: nowrap;
+}
+
+.tabla-moderna tr:last-child td { border-bottom: none; }
+.tabla-moderna tr:hover td { background: #fbfbfd; }
+
+/* Botones Apple */
+button, .btn { 
+    padding: 10px 20px; 
+    border-radius: 50px; 
+    border: none; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: 0.2s; 
+    font-size: 0.9rem; 
+}
+.btn-primary, .boton-primario { background: #0071e3; color: white; }
+.btn-secondary, .boton-secundario { background: #e8e8ed; color: #1d1d1f; }
+.btn-success, .boton-confirmar { background: #34c759; color: white; }
+.btn:hover { transform: scale(1.02); filter: brightness(0.95); }
+
+/* Inputs */
+input, select { 
+    padding: 12px 15px; 
+    border: 1px solid #d2d2d7; 
+    border-radius: 10px; 
+    width: 100%; 
+    outline: none; 
+    background: #fff;
+    font-size: 0.95rem;
+}
+input:focus, select:focus { 
+    border-color: #0071e3; 
+    box-shadow: 0 0 0 4px rgba(0,113,227,0.1); 
+}
+
+/* Badges */
+.badge { 
+    padding: 6px 12px; /* Un poco más grandes */
+    border-radius: 20px; 
+    font-size: 0.75rem; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+    display: inline-block;
+    letter-spacing: 0.5px;
+}
+.badge-pendiente { background: #fff3cd; color: #856404; border: 1px solid rgba(133, 100, 4, 0.1); }
+.badge-recibido { background: #d4edda; color: #155724; border: 1px solid rgba(21, 87, 36, 0.1); }
+.badge-cancelado { background: #f8d7da; color: #721c24; border: 1px solid rgba(114, 28, 36, 0.1); }
+.badge-parcial { background: #d1ecf1; color: #0c5460; border: 1px solid rgba(12, 84, 96, 0.1); }
+
+/* 

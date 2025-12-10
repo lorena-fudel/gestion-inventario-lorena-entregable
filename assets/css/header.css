@@ -1,0 +1,83 @@
+/* =========================================
+   2. LAYOUT GENERAL (Header + Main)
+   ========================================= */
+
+/* HEADER */
+header {
+    /* Mantenemos tus estilos actuales */
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    padding: 15px 30px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    
+    /* IMPORTANTE: Asegúrate de que sea fixed o sticky top:0 para que funcione mejor el efecto */
+    position: sticky; 
+    top: 20px; /* O cámbialo a 0 si quieres que pegue al borde superior */
+    z-index: 100;
+    border: 1px solid rgba(255,255,255,0.5);
+
+    /* NUEVO: Transición suave para el cambio de color */
+    transition: all 0.4s ease;
+}
+
+/* --- NUEVA CLASE: ESTADO SCROLLED (Gris opaco/transparente) --- */
+header.scrolled {
+    /* Fondo Gris Oscuro Transparente */
+    background: rgba(90, 89, 89, 0.9); 
+    
+    /* Borde más sutil oscuro */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    /* Sombra más pronunciada */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* CAMBIO DE COLOR DE TEXTO AL HACER SCROLL */
+/* Como el fondo es oscuro, necesitamos cambiar las letras a blanco */
+
+header.scrolled .app-title {
+    color: #ffffff; /* Título en blanco */
+}
+
+
+
+
+.logos-container img { height: 40px; }
+.app-title { font-weight: 600; font-size: 1.2rem; color: #1d1d1f; }
+
+/* NAVEGACIÓN (Escritorio) */
+#main-nav ul {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    background: #ebebec;
+    padding: 5px;
+    border-radius: 50px;
+}
+
+#main-nav a {
+    text-decoration: none;
+    color: #666;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 40px;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+#main-nav a:hover, #main-nav a.active {
+    background: white;
+    color: #000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+#main-nav a.logout { color: var(--primary); background: transparent; }
+#main-nav a.logout:hover { background: #ffebeb; }
+
+/* Botón Hamburguesa (Oculto en escritorio) */
+.menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #333; }

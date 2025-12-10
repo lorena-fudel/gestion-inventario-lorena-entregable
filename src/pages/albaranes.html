@@ -1,0 +1,103 @@
+<div class="header-section">
+    <h2 class="titulo-seccion">📄 Gestión de Albaranes</h2>
+</div>
+
+<div class="inventory-controls">
+    <div class="search-group">
+        <div class="campo-filtro" style="flex: 1;">
+            <label>Nº Albarán:</label>
+            <input type="text" id="filtroId" placeholder="Ej: 5001">
+        </div>
+
+        <div class="campo-filtro" style="flex: 1;">
+            <label>Proveedor:</label>
+            <select id="filtroProveedor">
+                <option value="">Cargando...</option>
+            </select>
+        </div>
+
+        <div class="campo-filtro" style="flex: 1;">
+            <label>Fecha:</label>
+            <input type="date" id="filtroFecha">
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <button id="btnLimpiar" class="btn-secondary">Limpiar Filtros</button>
+    </div>
+</div>
+
+<div class="contenedor-tabla">
+    <table class="tabla-moderna">
+        <thead>
+            <tr>
+                <th>ID Albarán</th>
+                <th>Ref. Pedido</th>
+                <th>Fecha Recepción</th>
+                <th>Proveedor</th>
+                <th>Nota</th>
+                <th class="texto-centro">Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="tablaAlbaranesBody">
+            </tbody>
+    </table>
+</div>
+
+<div id="paginacion-albaranes" class="paginacion-area"></div>
+
+<div id="modalOverlayAlb" class="modal-backdrop" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Albarán <span id="mId">---</span></h2>
+            <span class="boton-cerrar" id="btnCerrarX">&times;</span>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Fecha:</label>
+                    <input type="text" id="mFecha" readonly style="background: #f0f0f0;">
+                </div>
+                <div class="form-group">
+                    <label>Proveedor:</label>
+                    <input type="text" id="mProveedor" readonly style="background: #f0f0f0;">
+                </div>
+                <div class="form-group">
+                    <label>Ref. Pedido:</label>
+                    <div style="padding: 10px;">
+                        <span id="mPedidoId" class="badge badge-pendiente">---</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Valor Total:</label>
+                    <input type="text" id="mTotalValorado" readonly style="font-weight: bold; color: var(--success);">
+                </div>
+            </div>
+
+            <div class="form-group full-width" style="margin: 20px 0; background: #e8f5e9; padding: 15px; border-left: 4px solid var(--success);">
+                <label style="color: var(--success); font-weight: bold;">Nota de entrega:</label>
+                <p id="mNota" style="margin: 5px 0; font-style: italic;">---</p>
+            </div>
+
+            <h3 style="margin-top: 20px; border-bottom: 1px solid #eee;">Artículos Recibidos</h3>
+            <div class="contenedor-tabla" style="max-height: 200px; overflow-y: auto;">
+                <table class="tabla-moderna">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th class="texto-centro">Cant.</th>
+                            <th class="texto-derecha">Precio U.</th>
+                            <th class="texto-derecha">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mTablaItemsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button id="btnCerrarModal" class="btn-secondary">Cerrar</button>
+        </div>
+    </div>
+</div>

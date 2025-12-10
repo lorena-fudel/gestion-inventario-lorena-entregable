@@ -1,0 +1,67 @@
+localStorage.clear(); location.reload(); 
+
+
+
+🎨 Guía de Estilos Visuales
+1. Paleta de Colores
+El sistema de diseño utiliza una estética "Dark Industrial" con acentos cálidos. Se prioriza el contraste alto para legibilidad y profundidad.
+
+🔴 Rojos (Acento y Energía)
+Utilizados en degradados de fondo, elementos decorativos y llamadas a la atención.
+
+Rojo Sangre (Profundo): #8a1905 (Final del degradado de fondo).
+
+Rojo Salmón (Luz): #eb7669 (Inicio del degradado radial/iluminación).
+
+Rojo Alerta: #ff3333 (Iconos sólidos o notificaciones).
+
+⚫ Oscuros (Base y Estructura)
+No se usa negro puro (#000) para los fondos, sino grises muy oscuros para suavizar la vista.
+
+Negro Base: #1a1a1a (Color de fondo principal).
+
+Carbón: #2c2c2c (Inicio del degradado lineal).
+
+Negro Puro: #000000 (Botones Apple y sombras fuertes).
+
+🔘 Grises (Texto y Detalles)
+Utilizados para jerarquía tipográfica y bordes sutiles.
+
+Gris Acero: #7e7d7d (Transiciones de fondo).
+
+Gris Texto: #666666 (Párrafos y subtítulos).
+
+Gris Claro: #999999 (Etiquetas de versión o metadatos).
+
+⚪ Blancos (Luz y Cristal)
+Utilizados para textos principales y el efecto "Glassmorphism" (vidrio esmerilado).
+
+Blanco Puro: #ffffff (Títulos sobre fondos oscuros).
+
+Blanco Cristal: rgba(255, 255, 255, 0.95) (Fondo de tarjeta de acceso).
+
+Blanco Borde: rgba(255, 255, 255, 0.1) (Bordes sutiles de tarjetas).
+
+
+2. Degradados y Texturas (Gradients)
+El estilo visual se define por la superposición de imágenes y degradados usando modos de fusión.
+
+Fondo Principal (Blend Mode):
+
+Composición: Imagen de fondo (multiply) + Degradado Lineal.
+
+Dirección: 135 grados.
+
+Valores: De #2c2c2c a #8a1905.
+
+Iluminación Ambiental:
+
+Tipo: Radial Gradient.
+
+Valores: De #eb7669 a #7e7d7d (usado en la tarjeta Bento original).
+
+Texto Metálico:
+
+Efecto: background-clip: text.
+
+Valores: Linear gradient de #333 a #666 sobre fondo claro.

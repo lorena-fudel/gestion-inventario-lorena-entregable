@@ -1,0 +1,23 @@
+/* assets/css/recepcion.css */
+
+/* Inputs específicos de la tabla de albarán */
+.input-cant-recibida {
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.input-nota {
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.resumen-total {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    font-weight: bold;
+}
+.resumen-total span { color: var(--primary); font-size: 1.3rem; }

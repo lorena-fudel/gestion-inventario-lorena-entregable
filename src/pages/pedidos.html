@@ -1,0 +1,97 @@
+<div class="header-section">
+    <h2 class="titulo-seccion">📦 Gestión de Pedidos</h2>
+</div>
+
+<div class="inventory-controls">
+    <div class="search-group">
+        <div class="campo-filtro" style="flex: 1;">
+            <label>Nº Pedido:</label>
+            <input type="text" id="filtroId" placeholder="Ej: 1001">
+        </div>
+
+        <div class="campo-filtro" style="flex: 1;">
+            <label>Proveedor:</label>
+            <select id="filtroProveedor">
+                <option value="">Cargando...</option>
+            </select>
+        </div>
+
+        <div class="campo-filtro" style="flex: 1;">
+            <label>Fecha:</label>
+            <input type="date" id="filtroFecha">
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <button id="btnLimpiar" class="btn-secondary">Limpiar Filtros</button>
+    </div>
+</div>
+
+<div class="contenedor-tabla">
+    <table class="tabla-moderna">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Proveedor</th>
+                <th>Estado</th>
+                <th>Total</th>
+                <th class="texto-centro">Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="tablaPedidosBody">
+            </tbody>
+    </table>
+</div>
+<div id="paginacion-pedidos" class="paginacion-area"></div>
+
+<div id="modalOverlay" class="modal-backdrop" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Pedido #<span id="mId">---</span></h2>
+            <span class="boton-cerrar" id="btnCerrarX">&times;</span>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Fecha:</label>
+                    <input type="text" id="mFecha" readonly style="background: #f0f0f0;">
+                </div>
+                <div class="form-group">
+                    <label>Proveedor:</label>
+                    <input type="text" id="mProveedor" readonly style="background: #f0f0f0;">
+                </div>
+                <div class="form-group">
+                    <label>Estado:</label>
+                    <div id="contenedor-estado" style="padding: 10px;">
+                        <span id="mEstado" class="badge">---</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Total:</label>
+                    <input type="text" id="mTotal" readonly style="font-weight: bold; color: var(--primary);">
+                </div>
+            </div>
+
+            <h3 style="margin-top: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;">Productos</h3>
+            <div class="contenedor-tabla" style="max-height: 200px; overflow-y: auto;">
+                <table class="tabla-moderna">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th class="texto-centro">Cant.</th>
+                            <th class="texto-derecha">Precio U.</th>
+                            <th class="texto-derecha">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mTablaItemsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button id="btnCerrarModal" class="btn-secondary">Cerrar</button>
+        </div>
+    </div>
+</div>
